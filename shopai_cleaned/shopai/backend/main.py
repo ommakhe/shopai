@@ -5,9 +5,16 @@ import uvicorn
 
 app = FastAPI(title="ShopAI API", version="1.0.0")
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "https://yourdomain.com"],
+    allow_origins=[
+        "http://localhost:3000",
+        "https://shopai-6ll4.vercel.app",
+        "https://shopai-6ll4-git-main-ommakhes-projects.vercel.app",
+        "https://shopai-6ll4-ddm2fypk1-ommakhes-projects.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
